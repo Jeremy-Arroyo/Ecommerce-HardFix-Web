@@ -1,0 +1,79 @@
+<div th:fragment="header">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+    <div class="container-fluid">
+      <a class="navbar-brand" th:href="@{/}">HardFix</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <form class="d-flex ms-auto me-3" method="post" action="#">
+          <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Search" name="nombre"
+            autocomplete="off">
+          <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Buscar</button>
+        </form>
+        <ul class="navbar-nav" th:if="${session.tipo == 'ADMIN'}">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              ADMIN
+            </a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <a class="dropdown-item" th:href="@{/productos}">Productos</a>
+              <a class="dropdown-item" th:href="@{/administrador/usuarios}">Usuarios</a>
+              <a class="dropdown-item" th:href="@{/administrador/ordenes}">Ordenes</a>
+              <a class="dropdown-item" th:href="@{/usuario/cerrar}">Salir</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<div th:fragment="footer">
+  <footer class="bg-dark text-white text-center p-4 mt-5">
+    <div class="container">
+      <div class="row text-center text-md-start">
+
+        <div class="col-md-4 mb-4">
+          <h5 class="text-uppercase fw-bold">Contáctenos</h5>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-telephone-fill me-2"></i>Teléfono: 942572319</li>
+            <li><i class="bi bi-envelope-fill me-2"></i>Correo: misaelrojascasas220@gmail.com</li>
+            <li><i class="bi bi-geo-alt-fill me-2"></i>Dirección: AA.HH. Horacio Zevallos Mz. "G" Lt. "8", Lima - Ate,
+              Perú</li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5 class="text-uppercase fw-bold">Síguenos</h5>
+          <div class="d-flex justify-content-center justify-content-md-start gap-3">
+            <a href="https://www.facebook.com" class="text-white" target="_blank">
+              <i class="bi bi-facebook fs-3"></i>
+            </a>
+            <a href="https://www.instagram.com" class="text-white" target="_blank">
+              <i class="bi bi-instagram fs-3"></i>
+            </a>
+            <a href="https://www.tiktok.com" class="text-white" target="_blank">
+              <i class="bi bi-tiktok fs-3"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5 class="text-uppercase fw-bold">Navegación</h5>
+          <ul class="list-unstyled">
+            <li><a th:href="@{/administrador}" class="text-white text-decoration-none">Inicio</a></li>
+            <li><a th:href="@{/administrador}" class="text-white text-decoration-none">Nosotros</a></li>
+            <li><a th:href="@{/productos}" class="text-white text-decoration-none">Productos</a></li>
+            <li><a href="#contacto" class="text-white text-decoration-none">Contacto</a></li>
+          </ul>
+        </div>
+        <p class="m-0 text-center text-white">Copyright &copy; HardFix 2025</p>
+      </div>
+
+  </footer>
+</div>

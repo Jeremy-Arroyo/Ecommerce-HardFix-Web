@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title>HardFix</title>
+
+  <link th:href="@{/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+
+  <link th:href="@{/vendor/icons/bootstrap-icons.css}" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link th:href="@{/css/heroic-features.css}" rel="stylesheet">
+</head>
+
+<body>
+
+  <div th:insert="~{usuario/template_usuario.html::header-user}" th:if="${sesion != null}"></div>
+
+  <div th:insert="~{usuario/template_usuario.html::header}" th:if="${sesion == null}"></div>
+
+  <div class="container">
+
+    <header class="container text-center mb-5">
+      <h1 class="display-4">Bienvenido a HardFix 2025</h1>
+      <p class="lead">Tu tienda de productos en línea de confianza</p>
+      <p class="lead">Aqui puede apreciar nuestra variedad de productos</p>
+    </header>
+
+    <section class="container py-5">
+      <h2 class="text-center mb-5">Nuestros Productos</h2>
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+        <div class="col" th:each="producto : ${productos}">
+          <div class="card h-100 border border-2 border-dark rounded-4 shadow-lg bg-light">
+
+
+            <img th:src="@{/images/{img}(img=${producto.imagen})}" class="card-img-top rounded-top"
+              alt="Imagen del producto">
+
+            <div class="card-body text-center">
+              <h5 class="card-title fw-semibold" th:text="${producto.nombre}">Nombre del producto</h5>
+            </div>
+
+            <div class="card-footer bg-transparent text-center">
+              <a th:href="@{'/productohome/' + ${producto.id}}" class="btn btn-outline-dark w-100">Ver producto</a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+  </div>
+
+  <div th:replace="~{usuario/template_usuario.html :: footer}"></div>
+
+  <script th:src="@{/vendor/jquery/jquery.min.js}"></script>
+  <script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+
+</html>
